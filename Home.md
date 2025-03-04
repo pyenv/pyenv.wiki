@@ -18,7 +18,7 @@ environment.
     (`xcode-select --install`) and [Homebrew](http://brew.sh/). Then:
 
     ```sh
-    brew install openssl readline sqlite3 xz zlib tcl-tk@8
+    brew install openssl readline sqlite3 xz zlib tcl-tk@8 libb2
     ```
     
     For older operating systems `Homebrew` might not be available so install `pyenv` with: 
