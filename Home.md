@@ -47,7 +47,7 @@ distros like Alma/Rocky Linux 8 and Ubuntu 20.04. See [PEP
     For dependencies use [MacPorts](https://www.macports.org/install.php):
 
     ```sh
-    sudo port install pkgconfig openssl zlib xz gdbm tcl tk +quartz sqlite3 sqlite3-tcl zstd
+    sudo port install pkgconfig openssl zlib bzip2 xz gdbm tcl tk +quartz sqlite3 sqlite3-tcl zstd
     ```
 
 * **Ubuntu/Debian/Mint:**
