@@ -192,7 +192,7 @@ sudo apt install zlib1g zlib1g-dev libssl-dev libbz2-dev libsqlite3-dev
 
 If you are using Fedora (tested on Fedora 42), you need the following packages:
 ```sh
-sudo dnf install zlib-ng-compat zlib-ng-compat-devel
+sudo dnf install zlib-ng-compat zlib-ng-compat-devel openssl-devel sqlite-devel bzip2-devel libffi-devel tk-devel
 ```
 
 ## Build failed: Resource temporarily unavailable
