@@ -20,7 +20,7 @@ distros like Alma/Rocky Linux 8 and Ubuntu 20.04. See [PEP
 784](https://peps.python.org/pep-0784/) for more details.
 
 Tcl/Tk 9 support in 3.14.0 is experimental (e.g. there are test failures)
-so we still recommend building against Tcl/Tk 8 as of this release.
+so we still recommend building against Tcl/Tk 8 as of that release.
 
 * **Mac OS X:**
 
