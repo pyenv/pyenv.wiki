@@ -1,3 +1,4 @@
+```
 #!/usr/bin/env bash
 #
 # Summary: One line, short description of a command
@@ -16,3 +17,4 @@ if [ -z "$1" ]; then
   pyenv-help --usage COMMAND >&2
   exit 1
 fi
+```
