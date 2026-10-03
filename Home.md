@@ -30,7 +30,7 @@ OpenSSL 4 support is available since 3.14.0 [via a downstream patch](https://git
     (`xcode-select --install`) and [Homebrew](http://brew.sh/). Then:
 
     ```sh
-    brew install openssl@3 readline sqlite3 xz tcl-tk@8 libb2 zstd zlib pkgconfig
+    brew install openssl@3 openssl readline sqlite3 xz tcl-tk@8 libb2 zstd zlib pkgconfig
     ```
     
     As an alternative to Homebrew, you can use dependencies from [MacPorts](https://www.macports.org/install.php):
