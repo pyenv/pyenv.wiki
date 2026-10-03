@@ -22,7 +22,7 @@ distros like Alma/Rocky Linux 8 and Ubuntu 20.04. See [PEP
 Tcl/Tk 9 support in 3.14.0 is experimental (e.g. there are test failures)
 so we still recommend building against Tcl/Tk 8 as of that release.
 
-OpenSSL 4.0.0 support is not present in maintenance releases as of 3.14.5.
+OpenSSL 4.0.0 support is available since 3.14.0 [via a downstream patch](https://github.com/pyenv/pyenv/pull/3463).
 
 * **Mac OS X:**
 
