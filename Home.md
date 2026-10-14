@@ -1,1 +1,275 @@
-pyenv是一個簡單的Python版本管理工具。若要安裝pyenv，請參閱[Readme](https://github.com/pyenv/pyenv/)。 ## 疑難排解/常見問題 ### 建議的建置環境 pyenv 會盡力下載並編譯想要的 Python 版本，但有時會因為未滿足系統依賴而導致編譯失敗，或編譯成功但新的 Python 版本在執行時間出現奇怪的失敗。以下說明是我們對健全建置環境的建議。 _**注意**_ Python 3.14 新增了對依賴 zstd 版本 1.4.5 或更高版本的 `compression.zstd` 模組的支援。此版本在某些擴充發行版（例如 Alma/Rocky Linux 8 和 Ubuntu 20.04）中不可用。有關更多詳細信息，請參閱 [PEP 784](https://peps.python.org/pep-0784/)。 3.14.0 中的 Tcl/Tk 9 支援是實驗性的（例如，存在測試失敗），因此我們仍然建議從該版本開始針對 Tcl/Tk 8 進行建置。 OpenSSL 4 支援自 3.14.0 起提供[透過下游修補程式](https://github.com/pyenv/pyenv/pull/3463)。 * **Mac OS X：** 如果您還沒有這樣做，請安裝 Xcode 命令列工具 (`xcode-select --install`) 和 [Homebrew](http://brew.sh/)。然後： "`sh brew install openssl@3 openssl readline sqlite3 xz tcl-tk@8 libb2 zstd zlib pkgconfig "` 作為 Homebrew 的替代方案，您可以使用 [MacPorts](https://www.macports.org/install m​​ids.org gdbm tcl tkquartz sqlite3 sqlite3-tcl zstd "` * **舊版 MacOS 版本** 對於舊版 MacOS 版本，`Homebrew` 可能不可用，因此安裝 `pyenv` [以其他方式之一](https://github.com/pyenv/pyenv/blob/master/README.com/pyenv/pyenv/blob/master/README. MacPorts（請參閱上文）取得依賴項。您可以透過 Homebrew 或 MacPorts 安裝“zlib”來使用它，而不是與 MacOS 捆綁在一起，或者如果您的 XCode 太舊而無法安裝它。 `xcode-select --install` 可能在較舊的 macOS 上不可用，因此請使用 [此腳本](https://gist.github.com/rtrouton/f92f263414aaeb946e54) 或 [此頁面](https://xcodereleases.com/) 以及直接從 Apple/////`/`737 月搜尋並搜尋並搜尋命令列工具 "` 像 `命令列工具` 10.9` * **Ubuntu/Debian/Mint:** "`sh sudo apt update; sudo apt install make build-essential libssl-dev zlib1g-dev> libz2-devm-min-em​​dgem devut​​al-dev tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev libzstd-dev "` 請注意，Ubuntu 20.04 不包含足夠新的版本`libzstd-dev` 用於建立 Python 3.14 的 `compression.zstd` 模組。 Python 的文檔在 [documentation](https://devguide.python.org/getting-started/setup-building/#build-dependencies) 和 [GitHub Actions](https://github.com/python/cpyt/blob/main/.github/workflows/posix中使用的腳本中報告了一組不同的依賴項如果您要從原始程式碼建立 PyPy 或安裝需要 CLang 的其他 Python 風格，也請安裝`llvm`。 * **CentOS/Fedora 21 及以下版本：** "`sh yum install gcc make patch zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel openssl-devel tk-devel libffi-desqlite sqlite-devel openssl-devel tk-devel libffi-de"z-devel 14vel . `zstd-devel`，但請注意 Python 需要 zstd 1.4.5或更新版本，預設套件儲存庫中可能不可用。 * **Amazon Linux 2:** "`sh yum install gcc make patch zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel openssl11-devel tk-devel libffi-devel 此外，如果您建立 xz-devel "` ，如果您正在安裝 Python. `zstd-devel`，但請注意，Python 需要 zstd 1.4.5 或更高版本，這可能會導致在預設套件儲存庫中不可用。 * **Fedora 22 及更高版本：** "`sh dnf install make gcc patch zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel openssl-devel tk-devel.及更高版本（預設為 Tcl/Tk 9） Fedora 42 及更高版本預設為 **Tcl/Tk 9.0**。某些 Python 版本（例如 3.10 和 3.11）無法針對 Tk 9.0 建置 `_tkinter` 模組。為了確保相容性，請安裝 **Tcl/Tk 8.6 相容包**： "`bash dnf install make gcc patch zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel openssl-devel tk8-devel **注意：** 8.6 相容庫的套件名稱為Fedora 42 上的「tk8-devel」。此外，如果您正在建立 Python 3.14 或更高版本，則應該安裝“libzstd-devel”，但請注意，Python 需要 zstd 1.4.5 或更高版本，預設套件儲存庫中可能不提供該版本。 * **Fedora Silverblue** "`sh 工具箱輸入 sudo dnf update vte-profile # https://github.com/containers/toolbox/issues/390 sudo dnf install "@Development Tools"zlib-devel bzip2 bzipvelvel readdline; xz-devel libffi-devel findutils tk-devel zstd-devel "` * **openSUSE:** "`sh zypper install gcc automake bzip2 libbz2-devel xz xz-devel openssl-deff ncurses-devel sqlite3-devel gdbm-devel make findutils patch "` 此外，如果您正在建立 Python，則應該安裝 `libzstd-devel` 3.14 或更高版本，但請注意，Python 需要 zstd 1.4.5 或更高版本，預設套件儲存庫中可能不提供該版本。 * **Arch Linux：** "`sh pacman -S --needed base-devel openssl zlib xz tk zstd "` * **Solus:** "` sudo eopkg it -c system.devel sudo eopkg install git gccake z tk-devel zstd-devel "` * **Alpine Linux:** "`sh apk add --no-cache git bash build-base libffi-dev openssl-dev bzip2-dev zlib-dev xz-dev readline-dev sqlite-dev tdev-m. [#34555](https://bugs.python.org/issue34555)，Python 3.7 的安裝可能會失敗。解決方法是安裝 [linux 系統頭檔套件](https://pkgs.alpinelinux.org/packages?name=linux-headers&branch=edge): "`sh apk add linux-headers "` * **Void Linux:** "`sh xbps-install-depixpp-install-deoid:** 1985p-install-deppp- readline readline-devel sqlite-devel xz liblzma-devel zlib zlib-devel libzstd-devel "` 另請參閱 [常見建置問題](https://github.com/pyenv/pyenv/wiki/Common-build-problems) 以了解更多資訊。 ### 這比 pythonbrew 和 pythonz 好在哪裡？請參閱 [[為什麼 pyenv?]] ### 使用 python 的 Python 腳本或 shell 腳本不斷失敗 如果您在執行發出 `python` 命令的腳本或執行另一個 python 腳本時遇到失敗： - 嘗試在相應的 `pyenv shell` 中再次執行該命令 - 檢查該腳本是否為 pythpyon 並修復腳本並將其命令 - pythpyond `#!/usr/bin/env python` 此類失敗通常顯示為： - 不相容的 python 版本，但您確定安裝了正確的版本 - 未找到模組，但您確定已安裝該模組 - 該問題可以追溯到與“PYTHONPATH”相關的內容 ### “.python-version”文件中允許什麼？從“.python-version”檔案讀取的字串必須與“~/.pyenv/versions/”中現有目錄的名稱相符。您可以使用「pyenv versions」來查看已安裝的Python版本清單。如果您使用 [python-build](https://github.com/pyenv/pyenv/blob/master/plugins/python-build)，通常這將是 `pyenv versions` 命令列出的版本之一。其他版本管理器可能允許對從“.python-version”文件讀取的字串進行模糊版本匹配，例如，它們可能允許“3.3”（沒有補丁後綴）匹配最新的Python 3.3版本。 **pyenv 不會支持這個**，因為這種行為是不可預測的，因此是有害的。 [python-build]: ../../tree/master/plugins/python-build ### 如何驗證我是否已正確設定 pyenv？ 1. 檢查 pyenv 是否在您的 PATH 中： "`sh which pyenv "` 2. 檢查 pyenv 的 shims 目錄是否在您的 PATH 中： "`sh echo $PATH  |  grep --color=auto "$(pyenv root)/shims echo $PATH  |  grep --color=auto "$(pyenv root)/shimenv root) 說明。環境]。 [為 pyenv 設定你的 shell 環境]: ../#basic-github-checkout ### pyenv 已安裝，但對我來說不起作用！如果找不到任何答案，請搜尋[現有問題][問題]並開啟一個新問題。這是一個轉儲有關您當前環境的資訊的腳本；你可以使用 Gist 在線粘貼它，並在錯誤報告中分享它的 URL： "`sh git clone https://github.com/pyenv/pyenv-doctor.git "$(pyenv root)/plugins/pyenv-pyenv-doctor.git "$(pyenv root)/plugins/pyenv-doctors"v-doctor`v https://github.com/pyenv/pyenv/issues [Gist]: https://gist.github.com/ ### 我應該將 pyenv 設定放入哪個 shell 啟動檔案中？通常它是以下之一： * bash: `~/.bash_profile` * zsh: `~/.zshrc` * ksh: `~/.kshrc` * other: `~/.profile` 使用 Ubuntu 上的 bash，您可能已經有了一個 `~/.profile`。在這種情況下，您應該在那裡添加 pyenv 配置，而不是建立“~/.bash_profile”。但是，由於每次桌面登入僅讀取此檔案一次，因此您可以透過將 pyenv 新增至「~/.bashrc」來獲得更快的結果。有關如何載入設定檔的更多信息，請參閱 [[Unix shell 初始化]]。 ### 偵錯 pyenv `PYENV_DEBUG` 是用於偵錯 pyenv 中日誌記錄的環境變數。您可以嘗試透過在環境變數中設定某些內容（例如“PYENV_DEBUG=1 pyenv versions”）來啟用偵錯日誌記錄。 ### 如何在 OS X 上建立支援框架的 CPython 某些 3rd 方工具（例如 [PyInstaller](https://github.com/pyinstaller/pyinstaller)）可能需要使用 `--enable-framework` 建置的 CPython 安裝。您可以使用共享庫建立 CPython，如下所示。 "`sh $ env PYTHON_CONFIGURE_OPTS="--enable-framework"pyenv install 3.5.0 "` 注意：你最好不要 `export` `PYTHON_CONFIGURE_OPTS` 因為它會破壞一些發行版的構建，例如 `anaconda` 和 `miniconda` 和 `anaconda"和 `anaconda"和 `anaconda`。 ### 如何使用 `--enable-shared` 建構 CPython 一些 3rd 方工具，如 [PyInstaller](https://github.com/pyinstaller/pyinstaller) 可能需要使用 `--enable-shared` 建置 CPython 安裝。您可以使用共享庫建立 CPython，如下所示。 "`sh $ env PYTHON_CONFIGURE_OPTS="--enable-shared"pyenv install 3.5.0 "` 由於 pyenv（準確地說，python-build）將透過配置 RPATH 來建立 CPython，因此您不必設定 `LD_BRAild）將透過配置 RPATH 來建立 CPython，因此您不必設定 `.LRARY ### 如何建立 CPython 以獲得最大效能 使用 `--enable-optimizations` 建構 CPython 會帶來更快的解釋器，但代價是顯著延長建置時間。最值得注意的是，這使得 PGO（設定檔引導優化）成為可能。雖然您的里程數可能會有所不同，但由此帶來的效能提升通常約為 30%。 "`sh env PYTHON_CONFIGURE_OPTS='--enable-optimizations --with-lto' PYTHON_CFLAGS='-march=native -mtune=native' pyenv install 3.6.0""TA4f `PROFILE_SK install 3.6.0""TA 14 1PROFILE_SK install。 test.regrtest --pgo -j0'` 將比預設任務運行得快得多。 
+pyenv is a tool for simple Python version management.
+
+To install pyenv, please refer to the [Readme](https://github.com/pyenv/pyenv/).
+
+## Troubleshooting / FAQ
+
+### Suggested build environment
+
+pyenv will try its best to download and compile the wanted Python version,
+but sometimes compilation fails because of unmet system dependencies, or
+compilation succeeds but the new Python version exhibits weird failures at
+runtime. The following instructions are our recommendations for a sane build
+environment.
+
+_**Note**_
+
+Python 3.14 adds support for a `compression.zstd` module that depends on zstd
+version 1.4.5 or newer. This version is not available in some extended-release
+distros like Alma/Rocky Linux 8 and Ubuntu 20.04. See [PEP 
+784](https://peps.python.org/pep-0784/) for more details.
+
+Tcl/Tk 9 support in 3.14.0 is experimental (e.g. there are test failures)
+so we still recommend building against Tcl/Tk 8 as of that release.
+
+OpenSSL 4 support is available since 3.14.0 [via a downstream patch](https://github.com/pyenv/pyenv/pull/3463).
+
+* **Mac OS X:**
+
+    If you haven't done so, install Xcode Command Line Tools
+    (`xcode-select --install`) and [Homebrew](http://brew.sh/). Then:
+
+    ```sh
+    brew install openssl@3 openssl readline sqlite3 xz tcl-tk@8 libb2 zstd zlib pkgconfig
+    ```
+    
+    As an alternative to Homebrew, you can use dependencies from [MacPorts](https://www.macports.org/install.php):
+
+    ```sh
+    sudo port install pkgconfig openssl3 xz gdbm tcl tk +quartz sqlite3 sqlite3-tcl zstd
+    ```
+
+    * **Older MacOS releases**
+
+        For older MacOS releases, `Homebrew` might not be available so install `pyenv` [in one of the other ways](https://github.com/pyenv/pyenv/blob/master/README.md#a-getting-pyenv) and use MacPorts (see above) for dependencies.
+      
+        You can install `zlib` with Homebrew or MacPorts to use it rather than the one bundled with MacOS, or if your XCode is too old to have it.
+
+        `xcode-select --install` might not be available on older macOS's so use [this script](https://gist.github.com/rtrouton/f92f263414aaeb946e54) instead or [this page](https://xcodereleases.com/) as well as directly from Apple downloads:
+
+        https://developer.apple.com/download/more/
+
+        And search for:
+        ```
+        command line tools <version number>
+        ```
+        like `command line tools 10.9`
+ 
+* **Ubuntu/Debian/Mint:**
+
+    ```sh
+    sudo apt update; sudo apt install make build-essential libssl-dev zlib1g-dev \
+    libbz2-dev libreadline-dev libsqlite3-dev curl git \
+    libncursesw5-dev xz-utils tk-dev libxml2-dev libxmlsec1-dev libffi-dev liblzma-dev libzstd-dev
+    ```
+
+    Note that Ubuntu 20.04 does not include a sufficiently new version of `libzstd-dev` to build the Python 3.14's `compression.zstd` module.
+
+    The Python's documentation reports a different set of dependencies in the [documentation](https://devguide.python.org/getting-started/setup-building/#build-dependencies) and in the script used in the [GitHub Actions](https://github.com/python/cpython/blob/main/.github/workflows/posix-deps-apt.sh) 
+
+    If you are going to build PyPy from source or install other Python flavors that require CLang, also install `llvm`.
+
+* **CentOS/Fedora 21 and below:**
+
+    ```sh
+    yum install gcc make patch zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel openssl-devel tk-devel libffi-devel xz-devel
+    ```
+
+    Additionally, you should install `zstd-devel` if you are building Python 3.14 or newer but note that Python requires zstd 1.4.5 or newer, which may not be available in the default package repositories.
+
+* **Amazon Linux 2:**
+
+    ```sh
+    yum install gcc make patch zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel openssl11-devel tk-devel libffi-devel xz-devel
+    ```
+
+    Additionally, you should install `zstd-devel` if you are building Python 3.14 or newer but note that Python requires zstd 1.4.5 or newer, which may not be available in the default package repositories.
+
+* **Fedora 22 and above:**
+
+    ```sh
+    dnf install make gcc patch zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel openssl-devel tk-devel libffi-devel xz-devel libuuid-devel gdbm-libs libnsl2
+    ```
+    - Fedora 42 and above (Tcl/Tk 9 by default)
+
+        Fedora 42 and later ship with **Tcl/Tk 9.0** as the default. Some Python versions (for example, 3.10 and 3.11) cannot build the `_tkinter` module against Tk 9.0. To ensure compatibility, install the **Tcl/Tk 8.6 compatibility packages** instead:
+
+        ```bash
+         dnf install make gcc patch zlib-devel bzip2 bzip2-devel readline-devel sqlite sqlite-devel openssl-devel tk8-devel libffi-devel xz-devel libuuid-devel gdbm-libs libnsl2
+        ```
+
+         > **Note:** Package names for the 8.6 compatibility libraries are `tk8-devel` on Fedora 42+. 
+
+    Additionally, you should install `libzstd-devel` if you are building Python 3.14 or newer but note that Python requires zstd 1.4.5 or newer, which may not be available in the default package repositories.
+
+*  **Fedora Silverblue**
+
+    ```sh
+    toolbox enter
+    sudo dnf update vte-profile  # https://github.com/containers/toolbox/issues/390
+    sudo dnf install "@Development Tools" zlib-devel bzip2 bzip2-devel readline-devel sqlite \
+    sqlite-devel openssl-devel xz xz-devel libffi-devel findutils tk-devel zstd-devel
+    ```
+
+* **openSUSE:**
+
+    ```sh
+    zypper install gcc automake bzip2 libbz2-devel xz xz-devel openssl-devel ncurses-devel \
+    readline-devel zlib-devel tk-devel libffi-devel sqlite3-devel gdbm-devel make findutils patch
+    ```
+
+    Additionally, you should install `libzstd-devel` if you are building Python 3.14 or newer but note that Python requires zstd 1.4.5 or newer, which may not be available in the default package repositories.
+
+* **Arch Linux:**
+
+    ```sh
+    pacman -S --needed base-devel openssl zlib xz tk zstd
+    ```
+
+* **Solus:**
+
+    ```
+    sudo eopkg it -c system.devel
+    sudo eopkg install git gcc make zlib-devel bzip2-devel readline-devel sqlite3-devel openssl-devel tk-devel zstd-devel
+    ```
+
+* **Alpine Linux:**
+
+    ```sh 
+    apk add --no-cache git bash build-base libffi-dev openssl-dev bzip2-dev zlib-dev xz-dev readline-dev sqlite-dev tk-dev zstd-dev
+    ```
+
+    * Installation of Python 3.7 may fail due to Python 3.7.0 issue [#34555](https://bugs.python.org/issue34555). A workaround is to install the [linux system headers package](https://pkgs.alpinelinux.org/packages?name=linux-headers&branch=edge):
+
+        ```sh
+        apk add linux-headers 
+        ```
+
+* **Void Linux:**
+
+    ```sh
+    xbps-install base-devel libffi-devel bzip2-devel openssl openssl-devel readline readline-devel sqlite-devel xz liblzma-devel zlib zlib-devel libzstd-devel
+    ```
+
+
+See also [Common build problems](https://github.com/pyenv/pyenv/wiki/Common-build-problems) for further information.
+
+
+### How is this better than pythonbrew and pythonz?
+
+See [[Why pyenv?]]
+
+
+### Python scripts or shell scripts that use python keep failing
+
+If you experience failure while executing a script that issues `python` command or executes another python script:
+ - try executing the command again in the appropriate `pyenv shell`
+ - check if the command is a python script or invokes a python script and fix the shebang to `#!/usr/bin/env python`
+ 
+Such failures usually show up as:
+  - incompatible python version, but you are certain that you have correct version installed
+  - module not found but you are certain that the module is installed
+  - the issue can be traced back to something related to `PYTHONPATH`
+
+
+### What is allowed in a `.python-version` file?
+
+The string read from a `.python-version` file must match the name of an existing
+directory in `~/.pyenv/versions/`. You can see the list of installed Python
+versions with `pyenv versions`.
+
+If you're using [python-build](https://github.com/pyenv/pyenv/blob/master/plugins/python-build), typically this will be one of the versions listed by the `pyenv versions` command.
+
+Other version managers might allow fuzzy version matching on the string read
+from `.python-version` file, e.g. they might allow "3.3" (without patch suffix)
+to match the latest Python 3.3 release. **pyenv will not support this**, because
+such behavior is unpredictable and therefore harmful.
+
+[python-build]: ../../tree/master/plugins/python-build
+
+
+### How to verify that I have set up pyenv correctly?
+
+1.  Check that `pyenv` is in your PATH:
+
+    ```sh
+    which pyenv
+    ```
+
+2.  Check that pyenv's shims directory is in your PATH:
+
+    ```sh
+    echo $PATH | grep --color=auto "$(pyenv root)/shims"
+    ```
+
+    If not, see [Configure your shell's environment for pyenv] in the installation instructions.
+
+[Configure your shell's environment for pyenv]: ../#basic-github-checkout
+
+
+### pyenv is installed but things just aren't working for me!
+
+Please search [existing issues][issues] and open a new one if you can't find any answers. Here's a script that dumps information about your current environment; you can use Gist to paste it online and share the URL to it in your bug report:
+
+```sh
+git clone https://github.com/pyenv/pyenv-doctor.git "$(pyenv root)/plugins/pyenv-doctor"
+pyenv doctor
+```
+
+[issues]: https://github.com/pyenv/pyenv/issues
+[Gist]: https://gist.github.com/
+
+
+### Which shell startup file do I put pyenv config in?
+
+Typically it's one of the following:
+
+* bash: `~/.bash_profile`
+* zsh: `~/.zshrc`
+* ksh: `~/.kshrc`
+* other: `~/.profile`
+
+With bash on Ubuntu, you probably already have a `~/.profile`. In that case you
+should add pyenv config there instead of creating a `~/.bash_profile`. However,
+since this file is read only once per desktop login, you may achieve quicker
+results by adding pyenv to `~/.bashrc` instead.
+
+See [[Unix shell initialization]] for more info about how config files get
+loaded.
+
+
+### Debugging pyenv
+
+The `PYENV_DEBUG` is the environment variable to debug logging in pyenv. You can try to enable debug logging by setting something in the environment variable like `PYENV_DEBUG=1 pyenv versions`.
+
+
+### How to build CPython with Framework support on OS X
+
+Some of 3rd party tool like [PyInstaller](https://github.com/pyinstaller/pyinstaller) might require CPython installation built with `--enable-framework`. You can build CPython with shared library as follows.
+
+```sh
+$ env PYTHON_CONFIGURE_OPTS="--enable-framework" pyenv install 3.5.0
+```
+
+Note: You'd better not `export` `PYTHON_CONFIGURE_OPTS` cause it breaks building of some distros like `miniconda` and `anaconda`.
+
+
+### How to build CPython with `--enable-shared`
+
+Some of 3rd party tool like [PyInstaller](https://github.com/pyinstaller/pyinstaller) might require CPython installation built with `--enable-shared`. You can build CPython with shared library as follows.
+
+```sh
+$ env PYTHON_CONFIGURE_OPTS="--enable-shared" pyenv install 3.5.0
+```
+
+Since pyenv (precisely, python-build) will build CPython with configuring RPATH, you don't have to set `LD_LIBRARY_PATH` to specify library path on GNU/Linux.
+
+### How to build CPython for maximum performance
+
+Building CPython with `--enable-optimizations` will result in a faster interpreter at the cost of significantly longer build times.
+Most notably, this enables PGO (profile guided optimization). While your mileage may vary, it is common for performance improvement from this to be in the ballpark of 30%.
+```sh
+env PYTHON_CONFIGURE_OPTS='--enable-optimizations --with-lto' PYTHON_CFLAGS='-march=native -mtune=native' pyenv install 3.6.0
+```
+
+You can also customize the task used for profile guided optimization by setting the `PROFILE_TASK` environment variable, for instance, `PROFILE_TASK='-m test.regrtest --pgo -j0'` will run much faster than the default task.
