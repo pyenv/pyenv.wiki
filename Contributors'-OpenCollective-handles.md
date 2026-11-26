@@ -1,4 +1,4 @@
-A list of contributors who knowingly agreed (or declined) to be compensated for community-requested features and fixes via OpenCollective and their OpenCollective handles -- so that we don't have to ask for them again for future contributions.
+A list of contributors who knowingly agreed (or declined) to be compensated for community-requested features and fixes via OpenCollective and their OpenCollective handles -- so that we don't have to ask again or search for them for future contributions.
 
 Listed in alphabetic order for easy searching (because user names in GitHub conversations are links -- so cannot be quickly copy-pasted.
 
