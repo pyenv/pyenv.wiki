@@ -7,7 +7,8 @@ Listed in alphabetic order for easy searching (because user names in GitHub conv
 | [b84330808](https://github.com/b84330808) | - | [never responded](https://github.com/pyenv/pyenv/pull/3636#issuecomment-6966930441)
 | [jakelodwick](https://github.com/jakelodwick) | JLodw | https://github.com/pyenv/pyenv-virtualenv/pull/523#issuecomment-4129529060
 | [macayu17](https://github.com/macayu17) | macayu17 | https://github.com/pyenv/pyenv/pull/3478#issuecomment-4828683766
-| [officialasishkumar](https://github.com/officialasishkumar) | - | [never responded](https://github.com/pyenv/pyenv-virtualenv/| [rockandska](https://github.com/rockandska) | - | [declined](https://github.com/pyenv/pyenv/pull/3324#issuecomment-3289758621)
+| [officialasishkumar](https://github.com/officialasishkumar) | - | [never responded](https://github.com/pyenv/pyenv-virtualenv/pull/534#issuecomment-6860754188)
+| [rockandska](https://github.com/rockandska) | - | [declined](https://github.com/pyenv/pyenv/pull/3324#issuecomment-3289758621)
 | [rohitmulani63-ops](https://github.com/rohitmulani63-ops) | rohitmulani63-ops | https://github.com/pyenv/pyenv/pull/3634#issuecomment-6861944814
 | [samdoran](https://github.com/samdoran) | - | [declined](https://github.com/pyenv/pyenv-virtualenv/pull/502#issuecomment-4343908797)
 | [studnitskiy](https://github.com/studnitskiy) | - | [never responded](https://github.com/pyenv/pyenv/pull/3186#issuecomment-2889053568)
