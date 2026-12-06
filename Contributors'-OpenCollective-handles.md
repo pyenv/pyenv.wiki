@@ -9,6 +9,7 @@ Listed in alphabetic order for easy searching (because user names in GitHub conv
 | [jakelodwick](https://github.com/jakelodwick) | JLodw | https://github.com/pyenv/pyenv-virtualenv/pull/523#issuecomment-4129529060
 | [macayu17](https://github.com/macayu17) | macayu17 | https://github.com/pyenv/pyenv/pull/3478#issuecomment-4828683766
 | [officialasishkumar](https://github.com/officialasishkumar) | - | [never responded](https://github.com/pyenv/pyenv-virtualenv/pull/534#issuecomment-6860754188)
+| [RainyMarks](https://github.com/RainyMarks) | - | [sent](https://github.com/pyenv/pyenv/pull/3660#issuecomment-7444115193)
 | [rockandska](https://github.com/rockandska) | - | [declined](https://github.com/pyenv/pyenv/pull/3324#issuecomment-3289758621)
 | [rohitmulani63-ops](https://github.com/rohitmulani63-ops) | rohitmulani63-ops | https://github.com/pyenv/pyenv/pull/3634#issuecomment-6861944814
 | [samdoran](https://github.com/samdoran) | - | [declined](https://github.com/pyenv/pyenv-virtualenv/pull/502#issuecomment-4343908797)
