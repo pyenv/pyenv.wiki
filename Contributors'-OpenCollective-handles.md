@@ -15,3 +15,4 @@ Listed in alphabetic order for easy searching (because user names in GitHub conv
 | [rohitmulani63-ops](https://github.com/rohitmulani63-ops) | rohitmulani63-ops | https://github.com/pyenv/pyenv/pull/3634#issuecomment-6861944814
 | [samdoran](https://github.com/samdoran) | - | [declined](https://github.com/pyenv/pyenv-virtualenv/pull/502#issuecomment-4343908797)
 | [studnitskiy](https://github.com/studnitskiy) | - | [never responded](https://github.com/pyenv/pyenv/pull/3186#issuecomment-2889053568)
+| [umbralOptimatum](https://github.com/umbralOptimatum) | - | [never responded](https://github.com/pyenv/pyenv/pull/3638#issuecomment-6888745214)
