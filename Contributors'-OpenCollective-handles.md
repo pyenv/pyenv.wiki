@@ -5,6 +5,7 @@ Listed in alphabetic order for easy searching (because user names in GitHub conv
 | Contributor | Handle | Reference link(s) |
 | ----------- | ------ | ----------------- |
 | [b84330808](https://github.com/b84330808) | - | [never responded](https://github.com/pyenv/pyenv/pull/3636#issuecomment-6966930441)
+| [buihdk](https://github.com/buihdk) | noctisage | https://github.com/pyenv/pyenv/pull/3772#issuecomment-8102654989
 | [ChandraDvitiyah](https://github.com/ChandraDvitiyah) | chandradvitiyah | https://github.com/pyenv/pyenv/pull/3720#issuecomment-7883347766
 | [falfaris1](https://github.com/falfaris1) | falfaris1 | https://github.com/pyenv/pyenv-virtualenv/pull/567#issuecomment-8002378340
 | [ItsLimitlezz](https://github.com/ItsLimitlezz) | limitlezz | https://github.com/pyenv/pyenv/pull/3754#issuecomment-8004950935
